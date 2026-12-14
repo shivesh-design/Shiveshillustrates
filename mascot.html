@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mascot Design — S.illustrates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17170f;
+    --gold-deep:#e5a95f;
+    --gold-light:#efd9b8;
+    --paper:#fff7ec;
+    --white:#ffffff;
+    --radius:26px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  :focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px;}
+
+  /* NAV */
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px 6vw;
+    border-bottom:2px solid rgba(255,247,236,0.12);
+  }
+  .nav .wordmark{height:22px;}
+  .nav-links{display:flex;align-items:center;gap:28px;font-weight:600;font-size:0.95rem;}
+  .nav-links .btn{
+    background:var(--gold-deep);
+    color:var(--ink);
+    padding:10px 20px;
+    border-radius:999px;
+    transition:transform .2s ease;
+  }
+  .nav-links .btn:hover{transform:translateY(-2px);background:var(--gold-light);}
+  @media (max-width:640px){.nav-links a.hide-mobile{display:none;}}
+
+  /* HERO */
+  .case-hero{
+    padding:2vw 6vw 3vw;
+  }
+  .tag{
+    display:inline-block;
+    background:var(--gold-deep);
+    color:var(--ink);
+    font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:8px 18px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .case-hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.05;
+    margin-bottom:20px;
+    max-width:18ch;
+  }
+  .case-hero p.lede{
+    font-size:1.15rem;
+    line-height:1.6;
+    opacity:0.75;
+    max-width:60ch;
+  }
+
+  /* ---------- LOGO GALLERY ---------- */
+  .logos{
+    padding:2vw 6vw 6vw;
+  }
+  .logo-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:180px;
+    gap:20px;
+  }
+  .logo-card{
+    position:relative;
+    border:2.5px solid var(--gold-deep);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:16px;
+    opacity:0;
+    transform:translateY(24px);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .logo-card.reveal{animation:cardIn .6s ease forwards;}
+  @keyframes cardIn{to{opacity:1;transform:translateY(0);}}
+  .logo-card:hover{
+    transform:translateY(-6px);
+    box-shadow:8px 10px 0 rgba(229,169,95,0.35);
+  }
+  .logo-card .mark{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:1.4rem;
+    letter-spacing:-0.01em;
+  }
+  .logo-card .brand-tag{
+    position:absolute;
+    bottom:12px;
+    left:0;right:0;
+    font-size:0.68rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    opacity:0.7;
+  }
+
+  .logo--a{grid-column:span 2;grid-row:span 2;background:#232319;}
+  .logo--a .mark{color:var(--gold-light);font-size:2rem;}
+  .logo--a .brand-tag{color:var(--gold-light);}
+
+  .logo--b{background:var(--gold-deep);}
+  .logo--b .mark,.logo--b .brand-tag{color:var(--ink);}
+
+  .logo--c{background:#e8e2d0;}
+  .logo--c .mark,.logo--c .brand-tag{color:var(--ink);}
+
+  .logo--d{background:var(--paper);}
+  .logo--d .mark,.logo--d .brand-tag{color:var(--ink);}
+
+  .logo--e{grid-column:span 2;background:linear-gradient(135deg,#3a3a3c,var(--ink));}
+  .logo--e .mark,.logo--e .brand-tag{color:var(--gold-light);}
+
+  .logo--f{background:var(--gold-light);}
+  .logo--f .mark,.logo--f .brand-tag{color:var(--ink);}
+
+  .logo--g{background:#2b2b20;}
+  .logo--g .mark,.logo--g .brand-tag{color:var(--gold-light);}
+
+  .logo--h{grid-column:span 2;background:var(--gold-deep);}
+  .logo--h .mark,.logo--h .brand-tag{color:var(--ink);}
+
+  .logo--i{background:#e8e2d0;}
+  .logo--i .mark,.logo--i .brand-tag{color:var(--ink);}
+
+  @media (max-width:900px){
+    .logo-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .logo--a{grid-column:span 2;grid-row:span 1;}
+    .logo--e,.logo--h{grid-column:span 2;}
+  }
+  @media (max-width:560px){
+    .logo-grid{grid-template-columns:1fr;}
+    .logo--a,.logo--e,.logo--h{grid-column:span 1;}
+  }
+
+  footer{
+    padding:28px 6vw;
+    text-align:center;
+    font-size:0.85rem;
+    opacity:0.6;
+  }
+
+  /* ---------- TOOLS SECTION ---------- */
+  .tools{
+    padding:60px 6vw 90px;
+  }
+  .tools-head{margin-bottom:32px;}
+  .tools-head .label{
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .tools-head .label .sw{width:10px;height:10px;background:var(--gold-deep);border-radius:50%;}
+  .tools-head h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--paper);}
+  .tools-list{display:flex;flex-wrap:wrap;gap:14px;}
+  .tools-list .tool-pill{
+    display:inline-flex;
+    align-items:center;
+    padding:12px 22px;
+    border:1.5px solid rgba(255,247,236,0.25);
+    border-radius:999px;
+    color:var(--paper);
+    font-weight:600;
+    font-size:0.98rem;
+    letter-spacing:0.02em;
+    transition:border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .tools-list .tool-pill:hover{
+    border-color:var(--gold-deep);
+    background:rgba(229,169,95,0.1);
+    transform:translateY(-2px);
+  }
+
+  /* ---------- GMAIL-STYLE CHAT WIDGET ---------- */
+  .chat-widget{
+    position:fixed;
+    right:24px;
+    bottom:0;
+    width:260px;
+    z-index:999;
+    font-family:'Manrope',sans-serif;
+    box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    border-radius:10px 10px 0 0;
+    overflow:hidden;
+  }
+  .chat-bar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 16px;
+    background:#25D366;
+    color:#fff;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    user-select:none;
+  }
+  .chat-bar svg{width:20px;height:20px;flex-shrink:0;}
+  .chat-bar span{flex:1;}
+  .chat-bar .chevron{
+    width:12px;height:12px;
+    border-right:2px solid #fff;
+    border-bottom:2px solid #fff;
+    transform:rotate(45deg);
+    transition:transform .25s ease;
+    margin-bottom:2px;
+  }
+  .chat-widget.open .chat-bar .chevron{transform:rotate(225deg);margin-bottom:-2px;}
+
+  .chat-panel{
+    max-height:0;
+    overflow:hidden;
+    background:var(--paper);
+    transition:max-height .3s ease;
+  }
+  .chat-widget.open .chat-panel{max-height:220px;}
+
+  .chat-panel-inner{padding:18px 16px 20px;}
+  .chat-panel-inner .avatar-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .chat-panel-inner .avatar{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold-light);font-weight:800;font-size:0.95rem;
+  }
+  .chat-panel-inner .who{font-weight:700;font-size:0.92rem;color:var(--ink);}
+  .chat-panel-inner .who small{display:block;font-weight:500;color:#5b5852;font-size:0.78rem;}
+  .chat-panel-inner p{
+    font-size:0.88rem;
+    color:#3a3733;
+    line-height:1.45;
+    margin-bottom:14px;
+  }
+  .chat-start-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:11px;
+    border-radius:8px;
+    background:#25D366;
+    color:#fff;
+    font-weight:700;
+    font-size:0.9rem;
+    text-decoration:none;
+    transition:background .2s ease;
+  }
+  .chat-start-btn:hover{background:#1fb958;}
+  .chat-start-btn svg{width:16px;height:16px;}
+
+  @media (max-width:560px){
+    .chat-widget{right:12px;width:calc(100% - 24px);max-width:280px;}
+  }
+
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    font-size:0.95rem;
+    opacity:0.6;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .back-link:hover{opacity:1; transform:translateX(-3px);}
+  .back-wrap{padding:0 6vw 4vw;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+</style>
+<script>if(localStorage.getItem('sillustrates-theme')==='light')document.documentElement.classList.add('theme-light-preload');</script>
+<style>.theme-light-preload body{background:var(--paper);color:var(--ink);}
+
+  /* ---------- SITE THEME TOGGLE ---------- */
+  .theme-toggle{
+    appearance:none;
+    border:1.5px solid rgba(255,252,243,0.28);
+    background:transparent;
+    color:var(--paper);
+    width:42px;height:42px;
+    border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:background-color .32s ease,color .32s ease,border-color .32s ease,transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease;
+    flex:0 0 auto;
+  }
+  .theme-toggle:active{transform:scale(.94);}
+  .theme-toggle:hover{background:var(--gold-deep);color:var(--ink);border-color:var(--gold-deep);transform:rotate(8deg);}
+  .theme-toggle svg{width:19px;height:19px;}
+  .theme-toggle .sun{display:block;}
+  .theme-toggle .moon{display:none;}
+  body.light .theme-toggle{border-color:rgba(23,23,15,.2);color:var(--ink);}
+  body.light .theme-toggle .sun{display:none;}
+  body.light .theme-toggle .moon{display:block;}
+
+  /* ---------- LIGHT MODE ---------- */
+  body.light{background:var(--paper);color:var(--ink);}
+  body.light .nav,
+  body.light footer,
+  body.light .tools{background:var(--paper);color:var(--ink);}
+  body.light .nav{border-bottom-color:rgba(23,23,15,.12);}
+  body.light .nav-links a{color:var(--ink);}
+  body.light .nav .wordmark{filter:brightness(0) saturate(100%);}
+  body.light .case-hero p.lede{color:var(--ink);}
+  body.light .logo-card{background:#ffffff;border-color:rgba(23,23,15,.16);}
+  body.light .project-info{background:#ffffff;color:var(--ink);}
+  body.light .project-info .brand-tag{color:#5b5852;}
+  body.light .tools-head h2,
+  body.light .tools-list .tool-pill{color:var(--ink);}
+  body.light .tools-head .label{color:#9b6a2c;}
+  body.light .tools-list .tool-pill{border-color:rgba(23,23,15,.2);}
+  body.light .back-link{color:var(--ink);}
+  body.light .case-close{color:var(--ink);}
+  body.light .block-head p{color:var(--ink);}
+  body.light .meta-row{border-top-color:rgba(23,23,15,.14);}
+  body.light .chat-panel{border:1px solid rgba(23,23,15,.12);}
+  @media (max-width:700px){
+    .theme-toggle{width:38px;height:38px;}
+  }
+
+
+  /* ---------- SMOOTH THEME TRANSITION ---------- */
+  body,
+  body *,
+  body *::before,
+  body *::after{
+    transition-property:background-color,color,border-color,box-shadow,fill,stroke;
+    transition-duration:.42s;
+    transition-timing-function:cubic-bezier(.22,1,.36,1);
+  }
+  .theme-toggle{
+    transition:background-color .32s ease,color .32s ease,border-color .32s ease,transform .32s ease,box-shadow .32s ease;
+  }
+  .theme-toggle svg{
+    transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .25s ease;
+  }
+  @media (prefers-reduced-motion:reduce){
+    body, body *, body *::before, body *::after, .theme-toggle, .theme-toggle svg{
+      transition-duration:0.01ms !important;
+      transition-delay:0ms !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+<script>
+  // Apply the saved theme before the page content renders.
+  if (localStorage.getItem('sillustrates-theme') === 'light') document.body.classList.add('light');
+</script>
+
+<nav class="nav">
+  <a href="index.html">
+    <img class="wordmark" src="data:image/png;base64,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" alt="S.illustrates">
+  </a>
+  <div class="nav-links">
+    <a href="index.html#work" class="hide-mobile">Work</a>
+    <a href="#tools" class="hide-mobile">Tools</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <a href="index.html#contact" class="btn">Say hi</a>
+  </div>
+</nav>
+
+<section class="case-hero">
+  <span class="tag">Mascot Design</span>
+  <h1>A collection of mascot designs.</h1>
+  <p class="lede">Characters, mascots, and brand personalities crafted for different companies — placeholders below, real designs coming soon.</p>
+</section>
+
+<section class="logos">
+  <div class="logo-grid">
+    <div class="logo-card logo--a">
+      <span class="mark">Brand One</span>
+      <span class="brand-tag">Character Design</span>
+    </div>
+    <div class="logo-card logo--b">
+      <span class="mark">Brand Two</span>
+      <span class="brand-tag">Full-body Mascot</span>
+    </div>
+    <div class="logo-card logo--c">
+      <span class="mark">Brand Three</span>
+      <span class="brand-tag">Sticker Set</span>
+    </div>
+    <div class="logo-card logo--d">
+      <span class="mark">Brand Four</span>
+      <span class="brand-tag">Expression Sheet</span>
+    </div>
+    <div class="logo-card logo--e">
+      <span class="mark">Brand Five</span>
+      <span class="brand-tag">Mascot + Logo Pairing</span>
+    </div>
+    <div class="logo-card logo--f">
+      <span class="mark">Brand Six</span>
+      <span class="brand-tag">Icon Mascot</span>
+    </div>
+    <div class="logo-card logo--g">
+      <span class="mark">Brand Seven</span>
+      <span class="brand-tag">Character Design</span>
+    </div>
+    <div class="logo-card logo--h">
+      <span class="mark">Brand Eight</span>
+      <span class="brand-tag">Full-body Mascot</span>
+    </div>
+    <div class="logo-card logo--i">
+      <span class="mark">Brand Nine</span>
+      <span class="brand-tag">Sticker Set</span>
+    </div>
+  </div>
+</section>
+
+<div class="back-wrap">
+  <a href="index.html" class="back-link">&larr; Back to all work</a>
+</div>
+
+<section class="tools" id="tools">
+  <div class="tools-head">
+    <span class="label"><span class="sw"></span>Toolkit</span>
+    <h2>Software I work in.</h2>
+  </div>
+  <div class="tools-list">
+    <span class="tool-pill">Adobe Photoshop</span>
+    <span class="tool-pill">Adobe Illustrator</span>
+    <span class="tool-pill">CorelDRAW</span>
+    <span class="tool-pill">CapCut</span>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 S.illustrates. All rights reserved.
+</footer>
+
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-bar" id="chatBar">
+    <svg viewBox="0 0 32 32" fill="#fff"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.34.62 4.53 1.7 6.42L4 29l7.76-1.66A11.94 11.94 0 0 0 16.001 27C22.63 27 28 21.627 28 15S22.63 3 16.001 3Zm0 21.8c-1.98 0-3.83-.55-5.41-1.5l-.39-.23-4.6.98.98-4.48-.25-.4A9.77 9.77 0 0 1 5.2 15c0-5.96 4.85-10.8 10.8-10.8 5.96 0 10.8 4.84 10.8 10.8 0 5.96-4.84 10.8-10.8 10.8Zm5.94-8.1c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.34-.5-2.55-1.6-.94-.84-1.58-1.87-1.76-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.53 1.81.68.76.24 1.45.21 2 .13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
+    <span>Chat with us</span>
+    <span class="chevron"></span>
+  </div>
+  <div class="chat-panel">
+    <div class="chat-panel-inner">
+      <div class="avatar-row">
+        <div class="avatar">S</div>
+        <div class="who">Shivesh<small>Usually replies within a day</small></div>
+      </div>
+      <p>Got a project in mind? Say hi on WhatsApp and let's talk about it.</p>
+      <a href="https://wa.me/918718820131" class="chat-start-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" fill="#fff"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.34.62 4.53 1.7 6.42L4 29l7.76-1.66A11.94 11.94 0 0 0 16.001 27C22.63 27 28 21.627 28 15S22.63 3 16.001 3Z"/></svg>
+        Start Chat
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatWidget = document.getElementById('chatWidget');
+  const chatBar = document.getElementById('chatBar');
+  chatBar.addEventListener('click', () => chatWidget.classList.toggle('open'));
+
+  const cards = document.querySelectorAll('.logo-card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry,i)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('reveal'), i*70);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.15});
+  cards.forEach(c=>io.observe(c));
+</script>
+
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  function updateThemeToggle(){
+    if(!themeToggle) return;
+    const isLight = document.body.classList.contains('light');
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('title', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+  }
+  updateThemeToggle();
+  if(themeToggle){
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light');
+      localStorage.setItem('sillustrates-theme', isLight ? 'light' : 'dark');
+      updateThemeToggle();
+    });
+  }
+</script>
+</body>
+</html>
